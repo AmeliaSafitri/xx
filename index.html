@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift For You ❤️</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+    --pink: #e87991;
+    --dark-pink: #a83e5c;
+    --rose: #c45b77;
+    --soft-pink: #fff0f3;
+    --cream: #fffaf7;
+    --text: #653b49;
+    --muted: #98727e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px 40px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 10% 15%, #ffffffa8 0, transparent 25%),
+        radial-gradient(circle at 90% 80%, #ffffff80 0, transparent 25%),
+        linear-gradient(135deg, #ffe9ef, #fbd0dc, #fff0f3);
+
+    background-attachment: fixed;
+}
+
+/* ==================================
+   MUSIK
+================================== */
+
+.music-player {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+
+    width: 155px;
+    padding: 12px 13px;
+
+    background: rgba(255,255,255,.92);
+    border: 1px solid #ffffff;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px #a83e5c20;
+    backdrop-filter: blur(12px);
+}
+
+.music-title {
+    color: var(--dark-pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    margin-bottom: 5px;
+}
+
+.music-player audio {
+    width: 100%;
+    height: 28px;
+}
+
+/* ==================================
+   HALAMAN KADO
+================================== */
+
+#giftPage {
+    min-height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 10px 20px;
+}
+
+.gift-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+
+    padding: 45px 32px;
+
+    background: rgba(255,255,255,.88);
+    border: 1px solid white;
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px #a83e5c1c,
+        0 3px 12px #ffffff;
+
+    backdrop-filter: blur(15px);
+    animation: appear .9s ease;
+}
+
+.gift-box::before {
+    content: "♡";
+    position: absolute;
+    top: 15px;
+    left: 22px;
+    font-size: 25px;
+    color: #e9a1b2;
+}
+
+.gift-box::after {
+    content: "♡";
+    position: absolute;
+    bottom: 15px;
+    right: 22px;
+    font-size: 25px;
+    color: #e9a1b2;
+}
+
+.gift {
+    font-size: 110px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 8px 12px #e8799140);
+    animation: floating 3s infinite ease-in-out;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-13px) rotate(3deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================
+   JUDUL
+================================== */
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--dark-pink);
+    margin: 15px 0;
+    line-height: 1.35;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* ==================================
+   INPUT PASSWORD
+================================== */
+
+input {
+    width: 100%;
+    padding: 15px;
+
+    margin: 15px 0;
+
+    border: 1.5px solid #efc3ce;
+    border-radius: 14px;
+
+    background: #fff9fa;
+
+    color: var(--dark-pink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    text-align: center;
+    outline: none;
+
+    transition: .3s;
+}
+
+input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px #e879911c;
+}
+
+input::placeholder {
+    color: #c99aa7;
+}
+
+/* ==================================
+   TOMBOL
+================================== */
+
+button {
+    padding: 13px 23px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #ed91a7, #c45b77);
+
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 15px #c45b7735;
+
+    transition: all .3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #d97993, #a83e5c);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px #c45b7740;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+#message {
+    color: var(--dark-pink);
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* ==================================
+   HALAMAN UTAMA
+================================== */
+
+#mainPage {
+    display: none;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 45px auto 25px;
+    padding: 45px 45px;
+
+    background: rgba(255,255,255,.94);
+
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px #a83e5c18,
+        0 3px 15px #ffffff;
+
+    animation: appear 1s ease;
+}
+
+#mainPage > h1 {
+    font-size: 39px;
+    margin-top: 5px;
+}
+
+#mainPage > .subtitle {
+    margin-bottom: 40px;
+}
+
+/* ==================================
+   SECTION
+================================== */
+
+.section {
+    margin: 45px 0;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--dark-pink);
+    margin-bottom: 25px;
+}
+
+.section > h2::after {
+    content: "♡";
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    color: #e9a1b2;
+    margin-top: 8px;
+}
+
+/* ==================================
+   FOTO SLIDESHOW
+================================== */
+
+.slideshow {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+/* Bingkai foto */
+.photo {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+
+    object-fit: contain;
+    object-position: center;
+
+    padding: 10px;
+
+    background: white;
+
+    border: 1px solid #f7e1e7;
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px #a83e5c18,
+        0 3px 8px #00000008;
+
+    transition: opacity .3s ease;
+}
+
+/* ==================================
+   UCAPAN FOTO
+================================== */
+
+.photo-message {
+    margin-top: 22px;
+    padding: 27px 25px;
+
+    background: linear-gradient(135deg, #fff2f5, #fff8f8);
+
+    border: 1px solid #f7dce4;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 18px #c45b770d;
+}
+
+.photo-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #c45b77;
+
+    margin: 0 0 15px;
+    line-height: 1.5;
+}
+
+.photo-message p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 2;
+
+    color: #76515d;
+
+    margin: 0;
+}
+
+/* ==================================
+   TOMBOL SLIDESHOW
+================================== */
+
+.slide-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.slide-controls button {
+    min-width: 130px;
+    padding: 12px 17px;
+}
+
+.slide-number {
+    margin-top: 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--rose);
+    letter-spacing: 1px;
+}
+
+/* ==================================
+   CARD PUISI
+================================== */
+
+.poem-card {
+    position: relative;
+
+    padding: 42px 30px;
+
+    background:
+        linear-gradient(145deg, #fff1f4, #ffe5eb);
+
+    border: 1px solid #f3d1db;
+    border-radius: 24px;
+
+    box-shadow: 0 10px 25px #c45b7715;
+
+    overflow: hidden;
+}
+
+.poem-card::before {
+    content: "❝";
+    position: absolute;
+
+    top: 5px;
+    left: 17px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 75px;
+
+    color: #eab3c0;
+    opacity: .5;
+}
+
+.poem-card::after {
+    content: "♡";
+    position: absolute;
+
+    bottom: 5px;
+    right: 20px;
+
+    font-size: 45px;
+    color: #eab3c0;
+    opacity: .5;
+}
+
+.poem-card h2 {
+    position: relative;
+    z-index: 1;
+
+    font-size: 25px;
+    margin-bottom: 28px;
+}
+
+.poem {
+    position: relative;
+    z-index: 1;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+
+    font-style: italic;
+    line-height: 2.2;
+
+    color: #805263;
+
+    white-space: pre-line;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+.footer {
+    margin-top: 45px;
+    padding-top: 25px;
+
+    border-top: 1px solid #f3dce3;
+
+    font-size: 13px;
+    color: #a87988;
+
+    letter-spacing: .5px;
+}
+
+.heart {
+    color: #df7892;
+    font-size: 24px;
+    letter-spacing: 8px;
+
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ==================================
+   RESPONSIVE HP
+================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px 30px;
+    }
+
+    .music-player {
+        top: 10px;
+        right: 10px;
+        width: 140px;
+    }
+
+    #giftPage {
+        min-height: 95vh;
+        padding-top: 65px;
+    }
+
+    .gift-box {
+        padding: 40px 22px;
+        border-radius: 25px;
+    }
+
+    .gift {
+        font-size: 90px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #mainPage {
+        margin: 65px auto 15px;
+        padding: 30px 16px;
+        border-radius: 23px;
+    }
+
+    #mainPage > h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .section {
+        margin: 35px 0;
+    }
+
+    .photo {
+        width: 100%;
+        height: auto;
+        max-height: 480px;
+        padding: 7px;
+        object-fit: contain;
+    }
+
+    .photo-message {
+        padding: 22px 17px;
+    }
+
+    .photo-message h3 {
+        font-size: 20px;
+    }
+
+    .photo-message p {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .slide-controls {
+        gap: 8px;
+    }
+
+    .slide-controls button {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+
+    .poem-card {
+        padding: 35px 18px;
+    }
+
+    .poem-card h2 {
+        font-size: 21px;
+    }
+
+    .poem {
+        font-size: 14px;
+        line-height: 2.1;
+    }
+}
+
+/* ==================================
+   ANIMASI TRANSISI
+================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    .photo-message,
+    .poem-card {
+        animation: appear .8s ease;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<div class="music-player">
+    <div class="music-title">♫ LANY - You</div>
+    <audio id="music" controls loop>
+        <source src="music.mp4" type="audio/mp4">
+        Browser tidak mendukung audio.
+    </audio>
+</div>
+
+<!-- HALAMAN KADO -->
+<div id="giftPage">
+
+    <div class="gift-box">
+
+        <div class="gift">🎁</div>
+
+        <h1>A Little Gift For You ❤️</h1>
+
+        <p class="subtitle">
+            "Ada sesuatu yang ingin aku tunjukkan ke cowoknyaa akuuu..."
+        </p>
+
+        <p>
+            Sebelum buka kado ini,<br>
+            Harus dengerin lagu ini duluu.
+        </p>
+
+        <p style="font-size:13px; color:#c9184a;">
+            ♫ LANY - You
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Masukkan kata sandi..."
+        >
+
+        <button onclick="openGift()">
+            Buka Kadonyaaa ❤️
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+</div>
+
+
+<!-- HALAMAN UTAMA -->
+<div id="mainPage">
+
+    <h1>Untuk Kesayangankuu ❤️</h1>
+
+    <p class="subtitle">
+        "Perjalanan kitaaa adalah kenangan favoritku."
+    </p>
+
+    <!-- 5 FOTO -->
+    <div class="section">
+
+        <h2>Our Little Memories 📸</h2>
+
+        <div class="slideshow">
+
+            <img id="slideImage" class="photo" src="1.jpeg"
+                 alt="Kenangan kita">
+
+            <div class="photo-message">
+                <h3 id="slideTitle"></h3>
+                <p id="slideText"></p>
+            </div>
+
+            <div class="slide-controls">
+                <button onclick="changeSlide(-1)">
+                    ❮ Sebelumnya
+                </button>
+
+                <button onclick="changeSlide(1)">
+                    Selanjutnya ❯
+                </button>
+            </div>
+
+            <div class="slide-number" id="slideNumber"></div>
+
+        </div>
+    </div>
+
+
+    <!-- CARD PUISI -->
+    <div class="section">
+
+        <div class="poem-card">
+
+            <h2>Untuk Seseorang yang Istimewa 💌</h2>
+
+            <div class="poem">
+Ratusan hari telah dilalui bersamanya 
+Suara yang sangat aku rindukan 
+Wajah yang selalu ingin ku lihat
+Tatapan matanya yang tulus memandang ke arahku
+
+Nada bicara yang seketika berubah menjadi sangat lembut 
+Bermanja-manja seperti anak kecil
+Melihatnya tersipu malu ketika sedang memujinya 
+Berusaha terlihat baik-baik aja ketika dunianya sedang tidak baik-baik saja 
+
+Seperti apapun dia di mata orang lain 
+Dia tetap menjadi matahari di hidupku
+Berusaha memberikan cahayanya ketika awan mendung melanda bumi
+Begitu pun dia
+Selalu berusaha memberikan cahayanya ketika duniaku terasa gelap
+
+Dia bagaikan kupu-kupu 
+Yang sangat menyukai bunganya 
+Mencintainya sepenuh hati 
+Memastikan bunganya baik-baik saja 
+
+Andaikan dia tau
+Bungamu sangat berterimakasih atas kehadirannya 
+Tetaplah menjadi kupu-kupu yang indah
+Bungamu tetap di tempat yang sama
+Ketika dunia terasa berat dan menyakitkan 
+Kembalilah ke bungamu ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        Dibuat dengan penuh cinta ✨
+        <p class="heart">♥ ♥ ♥</p>
+        <p>I'm glad that it's you.</p>
+    </div>
+
+</div>
+
+
+
+<script>
+
+// =====================================
+// 1. PASSWORD
+// =====================================
+
+const correctPassword = "sayang1930";
+
+
+// =====================================
+// 2. DATA FOTO DAN UCAPAN
+// =====================================
+
+const memories = [
+    {
+        image: "1.jpeg",
+        title: "Foto pertama kita ❤️",
+        text: "Lucuuuu bangettt kalo ingat hari itu. Rasa canggung, malu, dan bingung. Semuanya jadi satu. Tapi keren sihhh kitaa masihh berusaha buatt bisa ngobrol."
+    },
+
+    {
+        image: "2.jpeg",
+        title: "Kehujanannn 🌷",
+        text: "Gemes bangettt liat hujan bareng-bareng. Ngobrol ini dan itu di tengah berisiknya hujan petir dan kilat."
+    },
+
+    {
+        image: "3.jpeg",
+        title: "My Loveee ✨",
+        text: "Lagu favorite kuu dengan orang favorite di duniaa iniii."
+    },
+
+    {
+        image: "4.jpeg",
+        title: "Tempat kitaa 💗",
+        text: "Taman kampus yang udah jadi tempat yang wajib kita datangi kalo lagi ketemuu. Panas, mendung, hujann udah kitaa rasain bareng-bareng disanaa."
+    },
+
+    {
+        image: "5.jpeg",
+        title: "Inii dia sii gantengg kesayangannyaa aku",
+        text: "Kesayangannyaa akuuu yang super duper penyabar, baik, dan gantengg bangetttt."
+    }
+];
+
+
+// =====================================
+// 3. VARIABEL SLIDESHOW
+// =====================================
+
+let currentSlide = 0;
+
+
+// =====================================
+// 4. FUNGSI BUKA KADO
+// =====================================
+
+
+async function openGift() {
+
+    const passwordInput = document.getElementById("password");
+    const music = document.getElementById("music");
+    const message = document.getElementById("message");
+
+    const password = passwordInput.value.trim();
+
+    // Periksa password
+    if (password !== correctPassword) {
+        message.innerText = "Ups, kata sandinya belum benar ❤️";
+        return;
+    }
+
+    // Putar musik otomatis
+    try {
+        await music.play();
+
+        // Buka kado
+        document.getElementById("giftPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+
+        showSlide();
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+        message.innerText =
+            "Musiknya belum bisa diputar. Periksa file music.mp4 ya ❤️";
+
+        console.error("Error musik:", error);
+    }
+}
+
+
+
+// =====================================
+// 5. TAMPILKAN FOTO
+// =====================================
+
+function showSlide() {
+
+    const slide = memories[currentSlide];
+
+    document.getElementById("slideImage").src = slide.image;
+
+    document.getElementById("slideTitle").innerText =
+        slide.title;
+
+    document.getElementById("slideText").innerText =
+        slide.text;
+
+    document.getElementById("slideNumber").innerText =
+        `Foto ${currentSlide + 1} dari ${memories.length} ❤️`;
+
+}
+
+
+// =====================================
+// 6. GANTI FOTO
+// =====================================
+
+function changeSlide(direction) {
+
+    currentSlide += direction;
+
+    if (currentSlide >= memories.length) {
+        currentSlide = 0;
+    }
+
+    if (currentSlide < 0) {
+        currentSlide = memories.length - 1;
+    }
+
+    showSlide();
+
+}
+
+</script>
